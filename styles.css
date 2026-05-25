@@ -1,0 +1,261 @@
+/* Center the entire game area, including attempts */
+body {
+    font-size: 16px; /* Base font size */
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    overflow-y: auto; /* Enable vertical scrolling */
+    margin: 0;
+}
+
+/* Ensure #game-container uses a vertical layout to prevent overlap */
+#game-container {
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Stack explanations and grid vertically */
+    align-items: center;
+    padding-bottom: 30px;
+    margin-bottom: -35px;
+}
+
+/* Explanation container with column layout and top alignment */
+#explanation-container {
+    width: fit-content;
+    max-width: 100%;
+    padding: 5px;
+    text-align: center;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    min-height: 60px; /* Minimum height to avoid crowding */
+    display: flex;
+    flex-direction: column; /* Stack explanations vertically */
+    align-items: center; /* Center explanations horizontally */
+    justify-content: flex-start; /* Align text to the top */
+    gap: 5px; /* Adds space between explanations */
+}
+
+/* Individual explanation styling with reduced line spacing */
+.explanation {
+    font-weight: bold;
+    font-size: 13px; /* Original font size */
+    line-height: 1.1; /* Reduced line spacing for compact text */
+    margin: 0; /* Remove side margins for a clean, centered look */
+}
+
+/* Word container */
+#word-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(80px, 120px));
+    gap: 5px;
+    padding: 10px;
+    border: 3px solid #888;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: clamp(320px, 90vw, 500px);
+    margin: 0 auto;
+}
+
+/* Word tiles with font size in rem for proportional scaling */
+.word {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    font-weight: bold;
+    font-size: 13px; /* Original font size */
+    color: #333;
+    background-color: #f0f0e8;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    text-align: center;
+    padding: 5px;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    white-space: normal;
+    box-sizing: border-box;
+}
+
+.word.selected {
+    background-color: #333;
+    color: white;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.selected {
+    background-color: #add8e6;
+}
+
+/* Colors for tiles */
+.word.yellow { background-color: #FFF2CC; }
+.word.blue { background-color: #D9EAFB; }
+.word.red { background-color: #FAD4D4; }
+.word.purple { background-color: #E6DAF3; }
+
+/* Colors for explanations */
+.explanation.yellow { color: #B59A41; }
+.explanation.blue { color: #4A90E2; }
+.explanation.red { color: #D9534F; }
+.explanation.purple { color: #7B68EE; }
+
+/* Attempts wrapper to center-align below the grid */
+#attempts-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#attempts-container p {
+    font-size: 13px; /* Original font size */
+    margin-bottom: 5px;
+}
+
+#attempts {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.attempt {
+    width: 20px;
+    height: 10px;
+    background-color: black;
+    border-radius: 5px;
+}
+
+.attempt.lost {
+    background-color: lightgray;
+}
+
+#reset-button {
+    padding: 5px 10px;
+    font-size: 13px; /* Original font size */
+    cursor: pointer;
+}
+
+#check-button {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: #007bff;
+    color: white;
+    font-size: 20px; /* Original font size */
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.2s ease;
+    opacity: 0;
+    visibility: hidden;
+}
+
+#check-button.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#button-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+#button-container button {
+    width: 50px;
+    height: 50px;
+    font-size: 20px; /* Original font size */
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s ease;
+}
+
+#button-container button:hover {
+    background-color: #e0e0e0;
+}
+
+#feedback {
+    font-size: 13px; /* Original font size */
+    height: 20px;
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: -2.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: grey;
+}
+
+#solution-button {
+    width: 50px;
+    height: 50px;
+    font-size: 20px; /* Original font size */
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s ease;
+}
+
+#solution-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#solution-button:hover {
+    background-color: #e0e0e0;
+}
+
+#puzzle-selector-container {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#puzzle-selector {
+    font-size: 13px; /* Original font size */
+    padding: 5px;
+    border-radius: 5px;
+}
+
+/* Responsive font and element size adjustments for smaller screens */
+@media (max-width: 550px) {
+    /* Adjust base font size for smaller screens */
+    body {
+        font-size: calc(2.9vw); /* Dynamically adjust font size */
+    }
+    .explanation, #feedback, #puzzle-selector {
+        font-size: calc(2.35vw); /* Adjust font size for these elements */
+    }
+    .word, #attempts-container p {
+        font-size: calc(2.35vw); /* Adjust font size in .word and attempts text */
+    }
+}
